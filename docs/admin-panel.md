@@ -6,6 +6,8 @@ The admin panel is Django's admin with the Jazzmin theme, available at `/admin/`
 
 Use the username and password of a staff account. The first superuser is created from the `DJANGO_SUPERUSER_*` environment variables (see [Configuration](configuration.md)). Only users with **Staff status** can sign in.
 
+**Automatic sign-out:** for security, you are signed out after **10 minutes without activity** (and when you close the browser). Sign in again and carry on. Any admin click or save counts as activity. The time is set by `ADMIN_IDLE_TIMEOUT_SECONDS` (see [Configuration](configuration.md)). If you are editing a long form, save before stepping away, because a form submitted after the timeout is lost.
+
 ## Dashboard
 
 The home page shows summary cards (orders today, paid today, pending today, revenue today, revenue this month) followed by the model sections.

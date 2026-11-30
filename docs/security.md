@@ -12,6 +12,7 @@ CoinHub handles real money and customer phone numbers. This page lists what is i
 | Callback integrity | Atomic transaction with a row lock; already-final payments are ignored (safe against retries) |
 | Audit | Request, response and callback payloads stored on each payment; Payments admin is read-only |
 | Transport | With `DEBUG=False`: HTTPS redirect, secure session and CSRF cookies, proxy SSL header |
+| Admin sessions | Signed out after 10 minutes of inactivity (`ADMIN_IDLE_TIMEOUT_SECONDS`) and when the browser closes; expired sessions are deleted at every start (`clearsessions`) |
 | Database | SSL required when `DEBUG=False` |
 | API surface | JSON only; token authentication class configured; anonymous throttling |
 | Data protection | Orders cannot lose their coin (`PROTECT`); coin deletion is superuser-only |
@@ -44,7 +45,7 @@ These were identified in a code review. Treat the first group as required before
 ### Medium
 
 10. **Rate limits are shared and low.** Public endpoints share one 100-per-day anonymous limit. Use separate limits for creating payments and for status polling.
-11. **Admin hardening.** Move `/admin/` off the default path, add two-factor authentication (`django-otp`) and login lockout (`django-axes`).
+11. **Admin hardening.** (Idle sign-out is already in place.) Move `/admin/` off the default path, add two-factor authentication (`django-otp`) and login lockout (`django-axes`).
 12. **User and group deletion** is governed only by Django permissions. Restrict deletion of users and groups to superusers, and keep add/change of users and groups superuser-only so nobody can grant themselves superuser rights.
 13. **Reconciliation.** Add a scheduled job that re-checks `pending` payments with STK Query.
 14. **Headers.** Add HSTS settings, set `CORS_ALLOW_CREDENTIALS = False` (no cookies are used by the public API), and add security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`) on the static frontend.

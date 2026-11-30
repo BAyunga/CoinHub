@@ -237,6 +237,16 @@ JAZZMIN_UI_TWEAKS = {
     },
 }
 
+# -- Admin session security -----------------------------------------------------
+# Staff are signed out after ADMIN_IDLE_TIMEOUT_SECONDS without activity (default 10 minutes).
+# SESSION_SAVE_EVERY_REQUEST pushes the expiry forward on every admin request, so the timer
+# counts from the LAST request, not from the moment of login. The public website and API do
+# not use sessions (the API only accepts tokens), so they never keep an admin session alive.
+ADMIN_IDLE_TIMEOUT_SECONDS = config("ADMIN_IDLE_TIMEOUT_SECONDS", default=600, cast=int)
+SESSION_COOKIE_AGE = ADMIN_IDLE_TIMEOUT_SECONDS
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True   # also sign out when the browser is closed
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_SSL_REDIRECT = True

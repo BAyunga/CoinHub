@@ -343,6 +343,7 @@ story += [
 story += bullets([
     "Everyone has their own account. <b>Never share your login.</b> The system records who shipped each order.",
     "Sign out when you finish, especially on a shared phone or computer.",
+    "For security you are signed out automatically after <b>10 minutes without activity</b>. Just sign in again and carry on. Save your work before stepping away.",
     "If you cannot sign in, ask the technician. Do not try other people's accounts.",
 ])
 story += [

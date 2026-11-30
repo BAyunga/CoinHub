@@ -56,6 +56,16 @@ Sandbox values (shortcode `174379`) will not work against production and vice ve
 
 Each payment uses up to about 21 requests (one to create it plus up to 20 status checks), so the default allows only a handful of payments per IP per day. Review it before going live. See [Security](security.md).
 
+### Admin session
+
+| Variable | Description | Default |
+|---|---|---|
+| `ADMIN_IDLE_TIMEOUT_SECONDS` | Seconds of inactivity before a staff user is signed out. Every admin request restarts the timer | `600` (10 minutes) |
+
+The session also ends when the browser is closed. Only the admin uses sessions; the public API accepts tokens only.
+
+Expired session rows stay in the database until `python manage.py clearsessions` removes them. `docker/entrypoint.sh` runs it every time the service starts, and you can run it by hand at any time (it never signs out active users).
+
 ### Default superuser
 
 | Variable | Description |

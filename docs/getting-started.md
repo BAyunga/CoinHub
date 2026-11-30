@@ -57,7 +57,8 @@ On start the web container (see `docker/entrypoint.sh`):
 2. applies migrations (which also seed and update the coin catalog),
 3. collects static files,
 4. creates the superuser from the `DJANGO_SUPERUSER_*` values (it prints "already taken" on later starts, which is harmless),
-5. starts Gunicorn.
+5. deletes expired admin sessions (`clearsessions`),
+6. starts Gunicorn.
 
 ## 3. Open it
 

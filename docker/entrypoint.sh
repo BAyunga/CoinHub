@@ -25,6 +25,9 @@ python manage.py collectstatic --noinput --clear
 echo "--> Ensuring default superuser exists..."
 python manage.py createsuperuser --noinput || true
 
+echo "--> Removing expired admin sessions..."
+python manage.py clearsessions || echo "WARNING: clearsessions failed (continuing)"
+
 echo "--> Starting Gunicorn..."
 exec gunicorn config.wsgi:application \
   --bind 0.0.0.0:${PORT:-8000} \

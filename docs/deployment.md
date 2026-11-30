@@ -17,7 +17,8 @@ The container starts `docker/entrypoint.sh`, which:
 2. runs migrations,
 3. collects static files,
 4. attempts to create the superuser,
-5. starts Gunicorn on `$PORT` (3 workers, 120 s timeout).
+5. deletes expired admin sessions (`clearsessions`),
+6. starts Gunicorn on `$PORT` (3 workers, 120 s timeout).
 
 ### Environment variables (production)
 

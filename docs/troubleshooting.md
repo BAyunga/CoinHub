@@ -45,6 +45,7 @@ Find the symptom, check the likely cause, apply the fix. For payment problems se
 | Tap-to-copy does nothing | Cached JS, or the page is not HTTPS | Hard refresh. Copying uses the clipboard API which needs HTTPS (a fallback is included) |
 | Cannot delete a coin | It has orders, or you are not a superuser | Hide it (untick **Active**) instead |
 | Staff cannot see a section | Missing permission | Add the permission to their group |
+| Signed out of the admin unexpectedly, or a long form was lost on Save | Idle for more than 10 minutes (`ADMIN_IDLE_TIMEOUT_SECONDS`) | Sign in again. For long editing sessions, save more often or raise `ADMIN_IDLE_TIMEOUT_SECONDS` |
 | Coin price edit did not change the site | Edited the wrong database | Edit it in the environment you are looking at; admin edits are per database |
 
 ## Migrations
