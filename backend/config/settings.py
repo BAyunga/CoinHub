@@ -115,7 +115,9 @@ WHITENOISE_ROOT = _FRONTEND_DIR
 WHITENOISE_INDEX_FILE = True   # "/" serves index.html
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+# Folder for files uploaded in the admin (coin icons). On Render, point this at the persistent disk
+# (for example MEDIA_ROOT=/var/data/media) or the uploads are lost on every deploy.
+MEDIA_ROOT = Path(config("MEDIA_ROOT", default=str(BASE_DIR / "media")))
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

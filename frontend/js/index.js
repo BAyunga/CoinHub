@@ -29,20 +29,33 @@ async function loadApps() {
       card.className = 'app-card';
       card.style.animationDelay = `${i * 40}ms`;
 
-      // Icon: use backend icon_url, then local icons/, then placeholder initial
-      const iconSrc = coin.icon_url || `icons/${coin.slug}.png`;
+      // Icon order: the uploaded icon_url, then the local icons/<slug>.png, then a letter.
+      // Each source is tried only if the previous one fails to load.
+      const sources = [coin.icon_url, `icons/${coin.slug}.png`].filter(Boolean);
       const initial = coin.name.charAt(0).toUpperCase();
 
-      card.innerHTML = `
-        <img
-          class="app-card-img"
-          src="${iconSrc}"
-          alt="${coin.name}"
-          onerror="this.outerHTML='<div class=\\'app-card-img-placeholder\\'>${initial}</div>'"
-        />
-        <span class="app-card-name">${coin.name}</span>
-      `;
+      const img = document.createElement('img');
+      img.className = 'app-card-img';
+      img.alt = coin.name;
+      let attempt = 0;
+      img.onerror = () => {
+        attempt += 1;
+        if (attempt < sources.length) {
+          img.src = sources[attempt];                 // try the next source
+        } else {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'app-card-img-placeholder';
+          placeholder.textContent = initial;
+          img.replaceWith(placeholder);               // nothing loaded: show the letter
+        }
+      };
+      img.src = sources[0];
 
+      const name = document.createElement('span');
+      name.className = 'app-card-name';
+      name.textContent = coin.name;
+
+      card.append(img, name);
       appGrid.appendChild(card);
     });
 

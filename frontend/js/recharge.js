@@ -166,11 +166,17 @@ async function init() {
 
     // Populate identity strip
     appName.textContent = currentCoin.name;
-    const iconSrc = currentCoin.icon_url || `icons/${currentCoin.slug}.png`;
-    appIcon.src = iconSrc;
+    // Icon order: the uploaded icon_url, then the local icons/<slug>.png, then hide the image.
+    const iconSources = [currentCoin.icon_url, `icons/${currentCoin.slug}.png`].filter(Boolean);
+    let iconAttempt = 0;
     appIcon.alt = currentCoin.name;
+    appIcon.onerror = () => {
+      iconAttempt += 1;
+      if (iconAttempt < iconSources.length) appIcon.src = iconSources[iconAttempt];
+      else appIcon.classList.add('hidden');
+    };
+    appIcon.src = iconSources[0];
     appIcon.classList.remove('hidden');
-    appIcon.onerror = () => appIcon.classList.add('hidden');
 
     document.title = `CoinHub — ${currentCoin.name} Recharge`;
     coinQty.min = coinMin();

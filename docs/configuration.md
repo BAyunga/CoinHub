@@ -16,6 +16,7 @@ CoinHub is configured through environment variables (read with `python-decouple`
 | `CSRF_TRUSTED_ORIGINS` | Comma-separated origins (with `https://`) trusted for logins and form posts, for example `https://coinhub.co.ke,https://www.coinhub.co.ke`. The name is plural | `http://localhost:8080,http://127.0.0.1:8080` |
 | `CORS_ALLOWED_ORIGINS` | Origins allowed to call the API from a different website. Not needed while Django serves the site itself (same origin) | `http://localhost:8080,http://127.0.0.1:8080` |
 | `PORT` | Port Gunicorn binds to (Render sets it) | `8000` |
+| `MEDIA_ROOT` | Folder for files uploaded in the admin (coin icons). On Render set it to a folder on the persistent disk, for example `/var/data/media` | `<BASE_DIR>/media` (`/app/media` in the image) |
 
 When `DEBUG` is `False`, HTTPS redirection and secure cookies are enabled.
 

@@ -97,9 +97,19 @@ The website and the API ship in the same image, so a change that touches both go
 
 Free web services sleep after a period of inactivity, so the first request can be slow. A payment callback arriving while the service is asleep may be delayed, and a sleeping backend can cause a timeout on the customer's screen. For real traffic use an always-on plan.
 
-## Uploaded media
+## Uploaded media (coin icons)
 
-Files uploaded through the admin are stored on the container's disk and are lost on redeploy unless a persistent disk is attached. Keep coin icons in `frontend/icons/` instead.
+Files uploaded through the admin (the **Icon** field of a coin) are saved in `MEDIA_ROOT` and served by Django at `/media/...` (`backend/config/urls.py`).
+
+Render services have an **ephemeral filesystem**: anything written outside a persistent disk is deleted on every deploy or restart. To keep uploads:
+
+1. Render dashboard, your web service, **Disks**, **Add Disk**. Name it `media`, mount path `/var/data`, size 1 GB is plenty.
+2. Add the environment variable `MEDIA_ROOT=/var/data/media` and redeploy.
+3. Upload the icons again (files lost before the disk existed cannot be recovered).
+
+Disk rules to know (Render): disks are only available on paid services, the service is limited to a single instance, and each deploy has a few seconds of downtime while the old instance stops.
+
+Without a disk the site still works: the website falls back to `frontend/icons/<slug>.png`, and then to a letter placeholder. Keep a copy of important icons in `frontend/icons/`.
 
 ## Rolling back
 

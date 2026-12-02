@@ -75,9 +75,9 @@ An admin edit changes only that database. A brand-new database starts with the m
 2. **Create the coin.** Admin, **Coin Types**, Add. Set **Name**, **Slug** (lowercase, no spaces; it must match the icon file name), **Price per 1000**, and tick **Active**.
 3. Commit and deploy the icon with the frontend.
 
-The home page and the recharge page build themselves from the API, so no code changes are needed. If the icon file is missing, the card shows a letter placeholder.
+The home page and the recharge page build themselves from the API, so no code changes are needed. The website tries the icon uploaded in the admin first, then `frontend/icons/<slug>.png`, and finally shows a letter placeholder.
 
-Avoid relying on the admin icon upload: uploaded files go to the server's `media/` folder, which is wiped on redeploy unless a persistent disk is attached. Files in `frontend/icons/` are safe.
+**Uploading an icon in the admin** works on the live site only when the service has a persistent disk for `MEDIA_ROOT` (see [Deployment](deployment.md)). Without a disk, uploads disappear on every deploy and the website falls back to `frontend/icons/<slug>.png`. Files in `frontend/icons/` are always safe, so keep a copy there for important coins.
 
 ### Making a new coin permanent for new databases
 
