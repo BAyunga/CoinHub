@@ -12,6 +12,7 @@ CoinHub handles real money and customer phone numbers. This page lists what is i
 | Callback integrity | Atomic transaction with a row lock; already-final payments are ignored (safe against retries) |
 | Audit | Request, response and callback payloads stored on each payment; Payments admin is read-only |
 | Transport | With `DEBUG=False`: HTTPS redirect, secure session and CSRF cookies, proxy SSL header |
+| Audit trail | Every admin change, Ship Coins action, permission change and sign-in is recorded with who, when, IP and before/after values. Read-only, visible only with the *Can view activity log entry* permission ([Audit log](audit-log.md)) |
 | Admin sessions | Signed out after 10 minutes of inactivity (`ADMIN_IDLE_TIMEOUT_SECONDS`) and when the browser closes; expired sessions are deleted at every start (`clearsessions`) |
 | Database | SSL required when `DEBUG=False` |
 | API surface | JSON only; token authentication class configured; anonymous throttling |

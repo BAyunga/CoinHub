@@ -42,6 +42,7 @@ In production the "Static frontend" box is served by the same Django service thr
 | `orders` | `Order`: one recharge request; the public recharge and status endpoints; the admin "Ship Coins" workflow |
 | `payments` | `Payment`: the STK transaction and audit payloads; Daraja client; callback handler |
 | `accounts` | `StaffProfile`: a role label (SuperAdmin or Agent) attached to a staff user |
+| `audit` | `AuditLog`: read-only record of admin activity, the *Activity log* admin page and the sign-in signals |
 
 ## Data model
 

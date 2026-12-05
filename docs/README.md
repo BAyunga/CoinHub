@@ -32,6 +32,7 @@ All technical documentation lives in [`docs/`](docs/README.md). Start there.
 | Call or extend the API | [API reference](docs/api-reference.md) |
 | Understand or debug M-Pesa payments | [Payments and Daraja](docs/payments-daraja.md) |
 | Operate the admin panel | [Admin panel](docs/admin-panel.md) |
+| See who changed what in the admin | [Audit log](audit-log.md) |
 | Change coin prices, add or remove coins | [Coin catalog](docs/coin-catalog.md) |
 | Work with migrations safely | [Database and migrations](docs/database-and-migrations.md) |
 | Deploy or go live | [Deployment](docs/deployment.md) |

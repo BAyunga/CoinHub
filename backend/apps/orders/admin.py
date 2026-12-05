@@ -4,13 +4,14 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.urls import path
 from django.shortcuts import redirect
+from apps.audit.mixins import AuditedModelAdmin
 from .models import Order
 from apps.core.constants import ORDER_PAID, ORDER_LOADED
 from apps.accounts.models import Role
 
 
 @admin.register(Order)
-class OrderAdmin(admin.ModelAdmin):
+class OrderAdmin(AuditedModelAdmin, admin.ModelAdmin):
     # Rearranged columns: Status -> Action -> Processed By -> Completed At
     list_display = (
         "reference",
@@ -100,6 +101,9 @@ class OrderAdmin(admin.ModelAdmin):
                 order.loaded_by = request.user    # Automatically picks up active Agent/Admin account
                 order.loading_notes = f"Dispatched instantly via row action button by user: {request.user.username}."
                 order.save()
+                self.audit_action(request, order, f"Shipped coins for order {order.reference} "
+                                  f"({order.coins_requested:,} {order.coin_type.name} coins, app user {order.app_user_id})",
+                                  {"status": {"old": ORDER_PAID, "new": ORDER_LOADED}})
                 self.message_user(request, f"Order {order.reference} successfully dispatched.", level='success')
             else:
                 self.message_user(request, "This order has already been processed or is unpaid.", level='warning')
@@ -144,6 +148,9 @@ class OrderAdmin(admin.ModelAdmin):
             order.loaded_by = request.user
             order.loading_notes = f"Manually processed via admin panel bulk action by {request.user.username}."
             order.save()
+            self.audit_action(request, order, f"Shipped coins for order {order.reference} (bulk action, "
+                              f"{order.coins_requested:,} {order.coin_type.name} coins, app user {order.app_user_id})",
+                              {"status": {"old": ORDER_PAID, "new": ORDER_LOADED}})
 
         self.message_user(request, f"Successfully marked {count} order(s) as Loaded.", level='success')
 

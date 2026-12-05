@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.orders",
     "apps.payments",
+    "apps.audit",       # activity log (who did what in the admin)
 ]
 
 MIDDLEWARE = [
@@ -195,7 +196,11 @@ JAZZMIN_SETTINGS = {
         "orders.Order": "fas fa-shopping-cart",
         "payments.Payment": "fas fa-money-bill-wave",
         "accounts.StaffProfile": "fas fa-id-badge",
+        "audit": "fas fa-clipboard-list",
+        "audit.AuditLog": "fas fa-history",
     },
+    # keep the existing sidebar order and put the Audit section last
+    "order_with_respect_to": ["accounts", "auth", "catalog", "orders", "payments", "audit"],
     "default_icon_parents": "fas fa-chevron-circle-right",
     "default_icon_children": "fas fa-circle",
     "related_modal_active": False,

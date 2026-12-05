@@ -1,4 +1,6 @@
 from django.contrib import admin
+
+from apps.audit.mixins import AuditedModelAdmin
 from .models import CoinType
 
 # Fields only a superuser (the developer) may change. Everyone else sees them read-only.
@@ -7,7 +9,7 @@ CLIENT_LOCKED_FIELDS = ("name", "slug", "min_coins", "step_coins")
 
 
 @admin.register(CoinType)
-class CoinTypeAdmin(admin.ModelAdmin):
+class CoinTypeAdmin(AuditedModelAdmin, admin.ModelAdmin):
     list_display = ("name", "slug", "min_coins", "step_coins", "step_price_kes",
                     "per_1000", "active", "created_at")
     list_filter = ("active",)
@@ -40,10 +42,18 @@ class CoinTypeAdmin(admin.ModelAdmin):
     # safe alternative to deleting; hides coins from the site but keeps history
     @admin.action(description="Hide selected coins from the site (deactivate)", permissions=["change"])
     def deactivate_selected(self, request, queryset):
+        changing = list(queryset.filter(active=True))
         count = queryset.update(active=False)
+        for coin in changing:
+            self.audit_action(request, coin, f"Hid coin '{coin}' from the site",
+                              {"active": {"old": True, "new": False}})
         self.message_user(request, f"{count} coin(s) deactivated.")
 
     @admin.action(description="Show selected coins on the site (activate)", permissions=["change"])
     def activate_selected(self, request, queryset):
+        changing = list(queryset.filter(active=False))
         count = queryset.update(active=True)
+        for coin in changing:
+            self.audit_action(request, coin, f"Showed coin '{coin}' on the site",
+                              {"active": {"old": False, "new": True}})
         self.message_user(request, f"{count} coin(s) activated.")

@@ -21,6 +21,7 @@ The home page shows summary cards (orders today, paid today, pending today, reve
 | **Coin Types** | Prices, visibility and details of each coin |
 | **Staff Profiles** | A role label attached to staff users |
 | **Users / Groups** | Staff accounts and permission groups |
+| **Audit > Activity log** | Who did what and when. Only for users with the *Can view activity log entry* permission. See [Audit log](audit-log.md) |
 
 ## Handling orders (daily workflow)
 

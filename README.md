@@ -32,6 +32,7 @@ The `.env` file needs a few values to match (especially `DATABASE_URL`). [Gettin
 | Run it locally or deploy it | [Getting started](docs/getting-started.md) · [Deployment](docs/deployment.md) |
 | Set environment variables | [Configuration](docs/configuration.md) |
 | Operate the admin panel | [Admin panel](docs/admin-panel.md) |
+| See who changed what in the admin | [Audit log](docs/audit-log.md) |
 | Change prices, minimums or coins | [Coin catalog](docs/coin-catalog.md) |
 | Understand payments and Daraja | [Payments and Daraja](docs/payments-daraja.md) |
 | Call the API | [API reference](docs/api-reference.md) |
